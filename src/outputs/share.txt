@@ -1,0 +1,15 @@
+
+  🔒 [1mSecurity & Credentials Audit:[0m [36mto-share[0m
+  ─────────────────────────────────────────────────────────────
+  Total Findings:   [31m[1m3[0m[0m [2m(3 high severity)[0m
+  Auth Headers:     [33m1[0m
+  Exposed Cookies:  [33m1[0m
+  Query Tokens:     [33m1[0m
+  Body Secrets:     [2m0[0m
+
+  [1mSEVERITY[0m  [1mLOCATION       [0m  [1mNAME         [0m  [1mSNIPPET            [0m  [1mSEEN[0m  [1mURL                                          [0m
+  [2m────────[0m  [2m───────────────[0m  [2m─────────────[0m  [2m───────────────────[0m  [2m────[0m  [2m─────────────────────────────────────────────[0m
+  [31mHIGH[0m      [36mRequest Header[0m   [1mauthorization[0m  [33mBearer fake-tok…[0m     [2m×1[0m    https://app.example.com/profile?_rsc=ofnk4   
+  [31mHIGH[0m      [36mQuery Parameter[0m  [1mapi_key[0m        [33mfake-key-for-th…[0m     [2m×1[0m    https://api.example.com/api/v1/project/tasks/
+  [31mHIGH[0m      [36mCookie[0m           [1msession_id[0m     [33mSent by the browser[0m  [2m×1[0m    https://api.example.com/api/v1/leave-requests
+

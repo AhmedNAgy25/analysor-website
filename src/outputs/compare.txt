@@ -1,0 +1,21 @@
+
+  ⚖️  [1mArchive Comparison (Diff):[0m
+  Baseline: [36mbefore[0m  vs  Current: [36mafter[0m
+  ─────────────────────────────────────────────────────────────
+  Requests:     11 → 10 ([32m-1[0m)
+  Transferred:  836 KB → 273 KB ([32m-563 KB[0m)
+  Avg Latency:  804 ms → 490 ms ([32m-315 ms[0m)
+  Changes:      [32m0 added[0m  /  [33m8 changed[0m  /  [31m1 removed[0m
+
+  [1mChanged Endpoints:[0m
+  [1mKEY                                               [0m  [1mSTATUS[0m  [1mTIME DELTA[0m  [1mSIZE DELTA[0m
+  [2m──────────────────────────────────────────────────[0m  [2m──────[0m  [2m──────────[0m  [2m──────────[0m
+  GET http://www.example.com/                         [32m200[0m     [32m-160 ms[0m     [32m-22.1 KB[0m  
+  GET http://www.example.com/assets/archivo-CelqEkqq  [32m200[0m     [32m-735 ms[0m     [32m-56.8 KB[0m  
+  GET http://www.example.com/assets/bench-CzY75UjC.j  [32m200[0m     [32m-39 ms[0m      [32m-643 B[0m    
+  GET http://www.example.com/assets/blocks-C_zh3WMA.  [32m200[0m     [31m+32 ms[0m      [32m-513 B[0m    
+  GET http://www.example.com/assets/index-ce6Rqd4i.j  [32m200[0m     [32m-99 ms[0m      [32m-17.2 KB[0m  
+  GET http://www.example.com/assets/jetbrains-mono--  [32m200[0m     [32m-363 ms[0m     [32m-16.3 KB[0m  
+  GET http://www.example.com/assets/opening-desktop-  [32m200[0m     [31m+197 ms[0m     [2m0 B[0m       
+  GET http://www.example.com/assets/studio-hO2q24UO.  [32m200[0m     [32m-2.36 s[0m     [32m-426 KB[0m   
+

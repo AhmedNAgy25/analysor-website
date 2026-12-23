@@ -1,0 +1,9 @@
+{
+  "method": "POST",
+  "url": "https://api.example.com/api/v1/chatbot/message",
+  "durationMs": 19154,
+  "ttfbMs": 18930,
+  "roiScore": 81.3,
+  "category": "Backend Bottleneck (Long TTFB)",
+  "recommendation": "Server took 18.93 s (99% of total request time) to respond. Optimize database queries or add server caching."
+}

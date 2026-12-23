@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- head -->
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/touch-icon.png" />
+    <link rel="stylesheet" href="/src/style.css" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/src/assets/fonts/archivo.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/src/assets/fonts/jetbrains-mono.woff2" />
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+<!-- header -->
+
+    <main class="story" id="content">
+      <div class="track">
+        <div class="stage" aria-hidden="true">
+        <canvas class="bench"></canvas>
+        <div class="labels">
+          <p class="others">30 other requests, typically 0.33 s</p>
+          <p class="tip"><strong>19.15 s</strong>one chatbot question</p>
+        </div>
+      </div>
+      </div>
+
+      <section class="opening" data-scene>
+        <div class="pitch">
+          <h1>Find the request that's slowing you down.</h1>
+          <p>
+            Your browser can save everything a page loads as a HAR file. Analysor is a free HAR file analyzer that reads
+            it on your machine and shows you what to fix first.
+          </p>
+          <div class="actions">
+            <a class="primary" href="#timeline">See it find one</a>
+            <span class="install">
+              <code>npm install -g analysor</code>
+              <button type="button" data-copy="npm install -g analysor">Copy</button>
+            </span>
+          </div>
+        </div>
+        <div class="chat" data-state="idle">
+          <p class="ask">
+            <q>what do you know about me</q>
+            <button class="send" type="button">Send</button>
+          </p>
+          <p class="answer" role="status">Ask the chatbot, and wait as long as this user did.</p>
+        </div>
+      </section>
+
+      <section class="timing" id="timeline" data-scene>
+        <div class="words">
+          <h2>Look at the gaps.</h2>
+          <p>
+            This is a real two-minute visit, with every request where it really started. For <!-- idle --> of its
+            <!-- visit --> seconds, nothing was loading. Every gap is a question:
+          </p>
+          <ul>
+            <li><strong>Nothing loading.</strong> Is the person reading, or is the page stuck?</li>
+            <li><strong>One after another.</strong> Did the second really need the first?</li>
+            <li><strong>All at once.</strong> Are they all needed right now?</li>
+          </ul>
+          <a class="next" href="#reveal">Now line them up</a>
+        </div>
+        <figure class="drawn">
+<!-- timeline -->
+        </figure>
+      </section>
+
+      <section class="reveal" id="reveal" data-scene>
+        <div class="words">
+          <h2>31 requests. One took 19 seconds.</h2>
+          <p>
+            Start them all from the same line and their lengths are easy to compare. 30 of them ended in under two
+            seconds. The red one kept its user waiting.
+          </p>
+          <a class="next" href="#ranking">Rank them by impact</a>
+        </div>
+        <table>
+          <caption>Every request in the recording, in the order it happened</caption>
+          <thead>
+            <tr><th scope="col">Request</th><th scope="col">Length</th><th scope="col">Time</th><th scope="col">Impact score</th></tr>
+          </thead>
+          <tbody>
+            <!-- requests -->
+          </tbody>
+        </table>
+      </section>
+
+      <section class="ranking" id="ranking" data-scene>
+        <div class="words">
+          <h2>Know what to fix first.</h2>
+          <p>
+            Analysor scores each request by how much time and weight it costs, then puts the worst on top.
+            <span class="only-3d">The higher a block stands, the more it matters.</span>
+          </p>
+          <p class="fact">
+            <strong>18.83 s</strong> longer than the typical request in this recording. That is an upper limit, not a
+            promise.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <section class="part" id="app" data-stop>
+      <h2>The same recording, in the app.</h2>
+      <p class="lead">The blocks above are this list in 3D. Here it is with every detail switched on.</p>
+      <figure>
+        <picture><source media="(max-width: 759px)" srcset="/src/assets/phone-ranking.webp" /><img src="/src/assets/app-ranking.webp" srcset="/src/assets/app-ranking-half.webp 1280w, /src/assets/app-ranking.webp 2560w" sizes="(min-width: 1000px) 60vw, 92vw" width="2560" height="1520" loading="lazy" alt="Analysor's request list sorted by impact. The chatbot request is first, with a score of 81.3 and a time of 19.15 seconds." /></picture>
+        <figcaption><strong>Worst first.</strong> Filter by type, status, domain or time, and search inside addresses, headers and bodies.</figcaption>
+      </figure>
+    </section>
+
+    <section class="part pair" id="views" data-stop>
+      <figure>
+        <picture><source media="(max-width: 759px)" srcset="/src/assets/phone-request.webp" /><img src="/src/assets/app-request.webp" srcset="/src/assets/app-request-half.webp 1280w, /src/assets/app-request.webp 2560w" sizes="(min-width: 1000px) 60vw, 92vw" width="2560" height="880" loading="lazy" alt="The chatbot request opened. Its timing bar is almost all green: 18.93 seconds of waiting for the server." /></picture>
+        <figcaption><strong>Open any request.</strong> Here 18.93 of the 19.15 seconds were spent waiting for the server, so that is where to look.</figcaption>
+      </figure>
+      <figure>
+        <picture><source media="(max-width: 759px)" srcset="/src/assets/phone-waterfall.webp" /><img src="/src/assets/app-waterfall.webp" srcset="/src/assets/app-waterfall-half.webp 1280w, /src/assets/app-waterfall.webp 2560w" sizes="(min-width: 1000px) 60vw, 92vw" width="2560" height="1850" loading="lazy" alt="The waterfall view: 31 requests placed along a two-minute timeline." /></picture>
+        <figcaption><strong>See what happened when.</strong> The waterfall puts all 31 requests on one timeline, and the slow one stands out near the end.</figcaption>
+      </figure>
+    </section>
+
+    <section class="part" id="uses">
+      <div class="cases">
+        <div class="pin">
+          <div class="side">
+            <h2>What you can use it for.</h2>
+            <p class="lead">From the first look at the network to a build that stays fast. Every result is what Analysor really printed, shortened to fit.</p>
+            <div class="tabs" role="tablist" aria-label="Use cases" aria-orientation="vertical"></div>
+          </div>
+          <div class="panels">
+            <article class="case" id="use-analyze">
+              <h3>Analyze the network</h3>
+              <p>Start with the whole picture: how many requests, how heavy, how slow, and what went wrong. Here the typical request took 325 ms and one took 19.15 s.</p>
+              <div class="terminal">
+                <p><code>analysor summary slow-chat.har</code><button type="button" data-copy="analysor summary slow-chat.har">Copy</button></p>
+                <pre tabindex="0"><!-- output:summary 3-9,23-31 --></pre>
+              </div>
+              <p class="note">The five failures are two refused requests and three that the browser cancelled.</p>
+            </article>
+            <article class="case" id="use-optimize">
+              <h3>Find what to optimize</h3>
+              <p>Don't guess where to start. Analysor scores every request, puts the most expensive first and says why it is slow. Here the server is the bottleneck, so shrinking files would not help.</p>
+              <div class="terminal">
+                <p><code>analysor roi slow-chat.har --top 3</code><button type="button" data-copy="analysor roi slow-chat.har --top 3">Copy</button></p>
+                <pre tabindex="0"><!-- output:slow 3-12 --></pre>
+              </div>
+              <p class="note">Savings are measured against the typical request in the recording, so read them as an upper limit. <a href="guides/find-slow-requests/">Read the guide</a></p>
+            </article>
+            <article class="case" id="use-compare">
+              <h3>Compare every phase</h3>
+              <p>Record again after each change and compare. You see what got better and what quietly got worse, such as fewer requests that each take longer. This is our own website, before and after four rounds of work.</p>
+              <div class="terminal">
+                <p><code>analysor diff before.har after.har</code><button type="button" data-copy="analysor diff before.har after.har">Copy</button></p>
+                <pre tabindex="0"><!-- output:compare 4-7 --></pre>
+              </div>
+              <figure>
+                <picture><source media="(max-width: 759px)" srcset="/src/assets/phone-compare.webp" /><img src="/src/assets/app-compare.webp" srcset="/src/assets/app-compare-half.webp 1280w, /src/assets/app-compare.webp 2560w" sizes="(min-width: 1000px) 60vw, 92vw" width="2560" height="680" loading="lazy" alt="The same comparison in the app: a lighter download, a shorter average response time and the list of files that changed." /></picture>
+              </figure>
+              <p class="note"><a href="#compare">See each phase in 3D</a> or <a href="guides/compare-har-files/">read the guide</a>.</p>
+            </article>
+            <article class="case" id="use-agent">
+              <h3>Debug with your AI</h3>
+              <p>Your assistant can rank, search and compare recordings by itself, so you never paste a huge file into a chat.</p>
+              <div class="terminal">
+                <p><q>Why is the chat so slow? The recording is slow-chat.har</q></p>
+                <pre tabindex="0"><span class="c2">The assistant calls</span> <span class="c36">get_roi_analysis</span> <span class="c2">and gets back:</span>
+
+<!-- output:agent --></pre>
+              </div>
+              <p class="note">The question is an example. The result is real, shortened to the most useful fields. <a href="guides/har-files-with-ai/">Connect yours</a></p>
+            </article>
+            <article class="case" id="use-share">
+              <h3>Share a recording safely</h3>
+              <p>Support asks for a HAR file. It can hold the cookies and tokens that keep you signed in, so scan it first, then download a masked copy from the web UI.</p>
+              <div class="terminal">
+                <p><code>analysor scan to-share.har</code><button type="button" data-copy="analysor scan to-share.har">Copy</button></p>
+                <pre tabindex="0"><!-- output:share 3,8-13 --></pre>
+              </div>
+              <figure class="small">
+                <img src="/src/assets/app-secrets.webp" srcset="/src/assets/app-secrets-half.webp 672w, /src/assets/app-secrets.webp 1344w" sizes="(min-width: 1000px) 60vw, 92vw" width="1344" height="690" loading="lazy" alt="The security audit in the app, listing three detected secrets and a button to redact them." />
+              </figure>
+              <p class="note">The credentials here are fake and were added for this example. The scan looks for credentials, not personal details such as names, so check those yourself. <a href="guides/share-har-file-safely/">Read the guide</a></p>
+            </article>
+            <article class="case" id="use-build">
+              <h3>Watch it in your build</h3>
+              <p>Add <code>--json</code> to any analysis command and pass the numbers on, for example to fail a build when the slowest request takes too long.</p>
+              <div class="terminal">
+                <p><code>analysor roi capture.har --top 1 --json | jq '.topRoiTargets[0] | {url, durationMs, roiScore}'</code><button type="button" data-copy="analysor roi capture.har --top 1 --json | jq '.topRoiTargets[0] | {url, durationMs, roiScore}'">Copy</button></p>
+                <pre tabindex="0"><!-- output:build --></pre>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="part full" id="compare">
+      <div class="track-steps">
+        <div class="scenic">
+          <div class="scene" aria-hidden="true"><canvas></canvas><div class="labels"></div></div>
+          <div class="beside-scene">
+            <h2>See what each phase changed.</h2>
+            <p class="lead">Not every idea helps. This is our own website loading: each block is a file, and the wall is the moment everything arrived.</p>
+            <div class="phases" role="group" aria-label="Phase of the work">
+<!-- phases -->
+            </div>
+<!-- phase-results -->
+            <p class="note">Real recordings on a simulated slow connection.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="part full" id="ai" data-stop>
+      <div class="scenic">
+        <div class="scene" aria-hidden="true"><canvas></canvas><div class="labels"><p class="bubble" data-ask="Why is the chat so slow?" data-call="get_roi_analysis" data-answer="One request took 19.15 s. For 18.93 s of that, it was waiting for the server."></p></div></div>
+        <div class="beside-scene">
+          <h2>Your AI asks. Analysor answers.</h2>
+          <p class="lead">Connect it once over MCP. Your assistant gets 11 tools to rank, search and compare recordings, and picks the right one by itself.</p>
+          <div class="choices" role="group" aria-label="Your assistant">
+            <button type="button"><!-- logo:claude -->Claude Code</button>
+            <button type="button"><!-- logo:cursor -->Cursor</button>
+            <button type="button"><!-- logo:opencode -->OpenCode</button>
+          </div>
+          <div class="terminal" data-setup>
+            <p><code>claude mcp add analysor -- npx -y analysor mcp</code><button type="button" data-copy="claude mcp add analysor -- npx -y analysor mcp">Copy</button></p>
+          </div>
+          <div class="terminal" data-setup>
+            <p><span>Save as <code class="file">.cursor/mcp.json</code></span><button type="button" data-copy='{
+  "mcpServers": {
+    "analysor": {
+      "command": "npx",
+      "args": ["-y", "analysor", "mcp"]
+    }
+  }
+}'>Copy</button></p>
+            <pre tabindex="0">{
+  "mcpServers": {
+    "analysor": {
+      "command": "npx",
+      "args": ["-y", "analysor", "mcp"]
+    }
+  }
+}</pre>
+          </div>
+          <div class="terminal" data-setup>
+            <p><span>Save as <code class="file">opencode.json</code></span><button type="button" data-copy='{
+  "mcp": {
+    "analysor": {
+      "type": "local",
+      "command": ["npx", "-y", "analysor", "mcp"]
+    }
+  }
+}'>Copy</button></p>
+            <pre tabindex="0">{
+  "mcp": {
+    "analysor": {
+      "type": "local",
+      "command": ["npx", "-y", "analysor", "mcp"]
+    }
+  }
+}</pre>
+          </div>
+          <p class="note">Your assistant sees whatever it asks for, which can include login headers, and may send it to its AI provider. Other MCP assistants <a href="./docs/#ai-assistants">work too</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="part" id="ways" data-stop>
+      <h2>One engine, four ways to run it.</h2>
+      <p class="lead">They all give the same answers. Start with whichever is closest to how you work.</p>
+      <dl class="ways">
+        <div>
+          <dt>Web UI</dt>
+          <dd>
+            <p>Explore a recording visually. One command opens it in your browser, then you drop a file in.</p>
+            <span class="install"><code>npx analysor view --open</code><button type="button" data-copy="npx analysor view --open">Copy</button></span>
+          </dd>
+        </div>
+        <div>
+          <dt>Terminal</dt>
+          <dd>
+            <p>The same ranking, comparison and scan as text, or as JSON for scripts.</p>
+            <span class="install"><code>npm install -g analysor</code><button type="button" data-copy="npm install -g analysor">Copy</button></span>
+          </dd>
+        </div>
+        <div>
+          <dt>AI assistant</dt>
+          <dd>
+            <p>An MCP server for Claude Code, Cursor, OpenCode and others. <a href="#ai">Set it up in yours</a></p>
+            <span class="install"><code>claude mcp add analysor -- npx -y analysor mcp</code><button type="button" data-copy="claude mcp add analysor -- npx -y analysor mcp">Copy</button></span>
+            <p class="note">Your assistant sees what it asks for, which can include login headers.</p>
+          </dd>
+        </div>
+        <div>
+          <dt>Chrome extension</dt>
+          <dd>
+            <p>Record a visit from the toolbar, without opening DevTools. It's a developer preview: not in the Chrome Web Store yet, so you load it by hand. <a href="./docs/#chrome-extension">See the steps</a></p>
+            <p class="note">You don't need it. Any browser's DevTools can save a recording too.</p>
+          </dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="part" id="privacy" data-stop>
+      <h2>Don't trust us. Check.</h2>
+      <p class="lead">A recording can hold your cookies, tokens and customers' data. Analysor doesn't upload it, and you can prove that yourself.</p>
+      <ul class="checks">
+        <li><h3>Turn off your Wi-Fi</h3><p>Once Analysor is installed, the analysis works without a connection.</p></li>
+        <li><h3>Watch it with your own tools</h3><p>Open the Network tab while you use the web UI. Your recording only goes to the Analysor running on your computer.</p></li>
+        <li><h3>Read the code</h3><p>All of it is <a href="https://github.com/AhmedNAgy25/analysor">on GitHub</a>, under the MIT licence.</p></li>
+        <li><h3>Inspect this page too</h3><p>It loads nothing from other sites, has no analytics, and blocks its own scripts from sending data. GitHub hosts it, so GitHub can see that you visited.</p></li>
+      </ul>
+    </section>
+
+    <section class="part" id="start" data-stop>
+      <h2>Make your first recording.</h2>
+      <ol class="steps">
+        <li><h3>Open the Network tab</h3><p>Press F12 on the slow page and choose Network.</p></li>
+        <li><h3>Do the slow thing</h3><p>Reload, click, send. Every request is recorded while the tab is open.</p></li>
+        <li><h3>Export it as HAR</h3><p>In Chrome, use the download arrow above the list. In Firefox, right-click the list and choose Save All As HAR.</p></li>
+        <li><h3>Drop it into Analysor</h3><p>Run <code>npx analysor view --open</code> and drag the file in.</p></li>
+      </ol>
+      <div class="questions">
+        <details name="question" open><summary>What is a HAR file?</summary><div class="reply"><p>A recording of what your browser sent and received while a page was open, saved as JSON. HAR stands for HTTP Archive.</p></div></details>
+        <details name="question"><summary>Does it upload my recording?</summary><div class="reply"><p>No. Analysor reads it on your machine. If you connect an AI assistant, it sees what it asks for and may send that to its provider.</p></div></details>
+        <details name="question"><summary>What do I need to run it?</summary><div class="reply"><p>Node.js 20 or newer. The <code>npx</code> command downloads Analysor the first time, and nothing else needs installing.</p></div></details>
+        <details name="question"><summary>Which files can it open?</summary><div class="reply"><p>HAR files, HAR files compressed as <code>.har.gz</code> or <code>.zip</code>, and exports from the Analysor extension.</p></div></details>
+        <details name="question"><summary>What does it cost?</summary><div class="reply"><p>Nothing. It's free and open source under the MIT licence.</p></div></details>
+      </div>
+    </section>
+
+    <footer data-stop>
+      <h2>Run it on your own recording.</h2>
+      <span class="install">
+        <code>npx analysor view --open</code>
+        <button type="button" data-copy="npx analysor view --open">Copy</button>
+      </span>
+      <p>
+        Free and open source under the MIT licence.
+        <a href="https://github.com/AhmedNAgy25/analysor">Read the code on GitHub</a>
+      </p>
+      <nav aria-label="Guides">
+        <!-- guides:guides/ -->
+      </nav>
+      <p class="note">Claude, Cursor and OpenCode are trademarks of their owners, who are not connected with Analysor.</p>
+    </footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

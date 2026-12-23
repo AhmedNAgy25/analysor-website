@@ -1,0 +1,25 @@
+{
+  "name": "analysor-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5180",
+    "build": "tsc --noEmit && vite build",
+    "test": "playwright test --project=drawn && playwright test --project=3d"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^5.2.8",
+    "@fontsource-variable/jetbrains-mono": "^5.2.8",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.62.1",
+    "@types/node": "^24.19.5",
+    "@types/three": "^0.187.0",
+    "marked": "^18.4.4",
+    "subset-font": "^2.10.0",
+    "typescript": "~6.0.2",
+    "vite": "^8.2.0"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,18 @@
+
+  🎯 [1mROI Optimization Hunter:[0m [36mslow-chat[0m
+  ─────────────────────────────────────────────────────────────
+  Total Page Duration: [1m121.00 s[0m  │  Median Request: [1m325 ms[0m
+
+  [1mRANK[0m  [1mROI SCORE  [0m  [1mDURATION[0m  [1mSTATUS[0m  [1mCATEGORY                      [0m  [1mURL                                               [0m
+  [2m────[0m  [2m───────────[0m  [2m────────[0m  [2m──────[0m  [2m──────────────────────────────[0m  [2m──────────────────────────────────────────────────[0m
+  #1    [31m[1m🔴 81.3/100[0m[0m  19.15 s   [32m200[0m     [33mBackend Bottleneck (Long TTFB)[0m  https://api.example.com/api/v1/chatbot/message    
+  #2    [33m[1m🟡 51.1/100[0m[0m  1.91 s    [32m201[0m     [33mBackend Bottleneck (Long TTFB)[0m  https://api.example.com/api/v1/leave-requests     
+  #3    [32m🟢 36.2/100[0m  1.02 s    [32m200[0m     [33mMixed (Multiple Issues)[0m         https://api.example.com/api/v1/leave-requests/me?p
+
+  ⚡ [1mQuick Wins & High-Leverage Fixes:[0m
+  • Optimizing #1 (POST /api/v1/chatbot/message) could eliminate ~18.83 s (98.3% faster response).
+  • 1 duplicate request(s) found — deduplicating will eliminate redundant roundtrips.
+  • Fixing the top 3 targets provides up to ~21.11 s cumulative latency reduction.
+
+  [32m★[0m [1mCumulative Potential Savings:[0m ~21.11 s across top bottlenecks
+

@@ -1,0 +1,15 @@
+
+  🔒 [1mSecurity & Credentials Audit:[0m [36mchrome-export[0m
+  ─────────────────────────────────────────────────────────────
+  Total Findings:   [31m[1m3[0m[0m [2m(3 high severity)[0m
+  Auth Headers:     [33m1[0m
+  Exposed Cookies:  [2m0[0m
+  Query Tokens:     [33m1[0m
+  Body Secrets:     [31m1[0m
+
+  [1mSEVERITY[0m  [1mLOCATION       [0m  [1mNAME                  [0m  [1mSNIPPET                  [0m  [1mSEEN[0m  [1mURL                                          [0m
+  [2m────────[0m  [2m───────────────[0m  [2m──────────────────────[0m  [2m─────────────────────────[0m  [2m────[0m  [2m─────────────────────────────────────────────[0m
+  [31mHIGH[0m      [36mResponse Body[0m    [1mCredential in response[0m  [33mResponse returns a token,[0m  [2m×1[0m    https://api.example.com/api/v1/notifications/
+  [31mHIGH[0m      [36mRequest Header[0m   [1mx-api-key[0m               [33mfake-key-for-th…[0m           [2m×1[0m    https://app.example.com/company?_rsc=jee52   
+  [31mHIGH[0m      [36mQuery Parameter[0m  [1maccess_token[0m            [33mfake-access-tok…[0m           [2m×1[0m    https://app.example.com/profile?_rsc=ofnk4&ac
+

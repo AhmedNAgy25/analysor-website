@@ -1,0 +1,267 @@
+[
+  {
+    "file": "start",
+    "bytes": 856571,
+    "loadSeconds": 4.62,
+    "requests": [
+      {
+        "name": "Page",
+        "start": 0,
+        "seconds": 0.4
+      },
+      {
+        "name": "Script",
+        "start": 0.171,
+        "seconds": 0.456
+      },
+      {
+        "name": "Styles",
+        "start": 0.172,
+        "seconds": 0.433
+      },
+      {
+        "name": "Picture",
+        "start": 0.607,
+        "seconds": 0.694
+      },
+      {
+        "name": "Text font",
+        "start": 0.614,
+        "seconds": 1.467
+      },
+      {
+        "name": "Code font",
+        "start": 0.626,
+        "seconds": 0.96
+      },
+      {
+        "name": "Helpers",
+        "start": 0.736,
+        "seconds": 0.178
+      },
+      {
+        "name": "Scene",
+        "start": 0.94,
+        "seconds": 0.226
+      },
+      {
+        "name": "Scene",
+        "start": 0.94,
+        "seconds": 0.193
+      },
+      {
+        "name": "3D engine",
+        "start": 0.94,
+        "seconds": 3.676
+      },
+      {
+        "name": "Icon",
+        "start": 2.12,
+        "seconds": 0.165
+      }
+    ]
+  },
+  {
+    "file": "one-bundle",
+    "bytes": 869823,
+    "loadSeconds": 4.53,
+    "requests": [
+      {
+        "name": "Page",
+        "start": 0,
+        "seconds": 0.401
+      },
+      {
+        "name": "Script",
+        "start": 0.171,
+        "seconds": 4.363
+      },
+      {
+        "name": "Styles",
+        "start": 0.172,
+        "seconds": 0.433
+      },
+      {
+        "name": "Picture",
+        "start": 0.61,
+        "seconds": 0.991
+      },
+      {
+        "name": "Text font",
+        "start": 0.617,
+        "seconds": 1.593
+      },
+      {
+        "name": "Code font",
+        "start": 0.635,
+        "seconds": 1.079
+      },
+      {
+        "name": "Icon",
+        "start": 4.703,
+        "seconds": 0.154
+      }
+    ]
+  },
+  {
+    "file": "compressed",
+    "bytes": 359189,
+    "loadSeconds": 2.1,
+    "requests": [
+      {
+        "name": "Page",
+        "start": 0,
+        "seconds": 0.206
+      },
+      {
+        "name": "Script",
+        "start": 0.172,
+        "seconds": 1.925
+      },
+      {
+        "name": "Styles",
+        "start": 0.173,
+        "seconds": 0.222
+      },
+      {
+        "name": "Picture",
+        "start": 0.397,
+        "seconds": 1.003
+      },
+      {
+        "name": "Text font",
+        "start": 0.403,
+        "seconds": 1.575
+      },
+      {
+        "name": "Code font",
+        "start": 0.415,
+        "seconds": 1.067
+      },
+      {
+        "name": "Icon",
+        "start": 2.271,
+        "seconds": 0.156
+      }
+    ]
+  },
+  {
+    "file": "split",
+    "bytes": 279888,
+    "loadSeconds": 1.83,
+    "requests": [
+      {
+        "name": "Page",
+        "start": 0,
+        "seconds": 0.199
+      },
+      {
+        "name": "Script",
+        "start": 0.166,
+        "seconds": 0.252
+      },
+      {
+        "name": "Styles",
+        "start": 0.167,
+        "seconds": 0.222
+      },
+      {
+        "name": "Picture",
+        "start": 0.391,
+        "seconds": 0.686
+      },
+      {
+        "name": "Text font",
+        "start": 0.399,
+        "seconds": 0.783
+      },
+      {
+        "name": "Code font",
+        "start": 0.412,
+        "seconds": 0.68
+      },
+      {
+        "name": "Helpers",
+        "start": 0.522,
+        "seconds": 0.182
+      },
+      {
+        "name": "Scene",
+        "start": 0.723,
+        "seconds": 0.182
+      },
+      {
+        "name": "Scene",
+        "start": 0.724,
+        "seconds": 0.191
+      },
+      {
+        "name": "3D engine",
+        "start": 0.725,
+        "seconds": 1.104
+      },
+      {
+        "name": "Icon",
+        "start": 1.209,
+        "seconds": 0.161
+      }
+    ]
+  },
+  {
+    "file": "early",
+    "bytes": 279773,
+    "loadSeconds": 1.52,
+    "requests": [
+      {
+        "name": "Page",
+        "start": 0,
+        "seconds": 0.24
+      },
+      {
+        "name": "Text font",
+        "start": 0.169,
+        "seconds": 0.732
+      },
+      {
+        "name": "Code font",
+        "start": 0.169,
+        "seconds": 0.596
+      },
+      {
+        "name": "Script",
+        "start": 0.169,
+        "seconds": 0.357
+      },
+      {
+        "name": "Helpers",
+        "start": 0.169,
+        "seconds": 0.184
+      },
+      {
+        "name": "Scene",
+        "start": 0.198,
+        "seconds": 0.187
+      },
+      {
+        "name": "Scene",
+        "start": 0.198,
+        "seconds": 0.225
+      },
+      {
+        "name": "3D engine",
+        "start": 0.198,
+        "seconds": 1.321
+      },
+      {
+        "name": "Picture",
+        "start": 0.3,
+        "seconds": 0.892
+      },
+      {
+        "name": "Icon",
+        "start": 1.197,
+        "seconds": 0.162
+      }
+    ]
+  }
+]

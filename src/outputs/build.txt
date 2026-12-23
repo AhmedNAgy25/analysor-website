@@ -1,0 +1,5 @@
+{
+  "url": "https://api.example.com/api/v1/chatbot/message",
+  "durationMs": 19154,
+  "roiScore": 81.3
+}

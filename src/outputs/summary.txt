@@ -1,0 +1,33 @@
+
+  [1mArchive Summary:[0m [36mslow-chat[0m
+  ─────────────────────────────────────────────────────────────
+  Total Requests:   [1m31[0m
+  Total Transferred: [1m24.8 KB[0m
+  Total Time:       [1m33.51 s[0m
+  Avg Latency:      [1m1.08 s[0m
+  Median Latency:   [1m325 ms[0m
+  Max Latency:      [1m19.15 s[0m
+  Status:           [32m22 OK[0m  /  [31m5 Failed[0m
+
+  [1mStatus Code Breakdown:[0m
+  [1mSTATUS[0m  [1mCOUNT[0m  [1mBYTES  [0m  [1mSHARE               [0m
+  [2m──────[0m  [2m─────[0m  [2m───────[0m  [2m────────────────────[0m
+  2xx     25     23.8 KB  [36m████████████████████[0m[2m[0m
+  3xx     4      415 B    [36m███[0m[2m░░░░░░░░░░░░░░░░░[0m
+  4xx     2      524 B    [36m██[0m[2m░░░░░░░░░░░░░░░░░░[0m
+
+  [1mTop Domains:[0m
+  [1mDOMAIN         [0m  [1mREQUESTS[0m  [1mBYTES  [0m
+  [2m───────────────[0m  [2m────────[0m  [2m───────[0m
+  api.example.com  16        11.5 KB
+  app.example.com  15        13.3 KB
+
+  [1mTop 5 Slowest Requests:[0m
+  [1mSTATUS[0m  [1mMETHOD[0m  [1mDURATION[0m  [1mURL                                                    [0m
+  [2m──────[0m  [2m──────[0m  [2m────────[0m  [2m───────────────────────────────────────────────────────[0m
+  [32m200[0m     POST    19.15 s   https://api.example.com/api/v1/chatbot/message         
+  [32m201[0m     POST    1.91 s    https://api.example.com/api/v1/leave-requests          
+  [32m200[0m     GET     1.02 s    https://api.example.com/api/v1/leave-requests/me?page=1
+  [32m200[0m     POST    993 ms    https://api.example.com/api/v1/auth/login              
+  [33m403[0m     POST    897 ms    https://api.example.com/api/v1/attendance/location/mark
+
