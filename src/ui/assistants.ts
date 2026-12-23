@@ -1,6 +1,6 @@
 import type { AssistantScene, KeyColours } from '../bench/assistants'
 import { EXCHANGE_SECONDS } from '../story/exchange'
-import { need, place } from './dom'
+import { need, place, wordsEnd } from './dom'
 import { createLoop, prefersStill, whenNear, whenSeen } from './loop'
 import { token } from './palette'
 
@@ -39,7 +39,7 @@ function listenToKeys(stage: HTMLElement, scene: AssistantScene, choose: (assist
 async function startPicture(stage: HTMLElement, finished: () => void, choose: (assistant: number) => void): Promise<Picture> {
   const { createAssistantScene } = await import('../bench/assistants')
   const scene = await createAssistantScene(need('#ai canvas', HTMLCanvasElement), colours())
-  scene.resize({ width: stage.clientWidth, height: stage.clientHeight })
+  scene.resize({ width: stage.clientWidth, height: stage.clientHeight }, wordsEnd(stage))
   await scene.rehearse()
   const bubble = need('#ai .bubble', HTMLElement)
   let assistant = 0
@@ -67,7 +67,7 @@ async function startPicture(stage: HTMLElement, finished: () => void, choose: (a
     return scene.step() || playing
   }, scene.rest)
   new ResizeObserver(() => {
-    scene.resize({ width: stage.clientWidth, height: stage.clientHeight })
+    scene.resize({ width: stage.clientWidth, height: stage.clientHeight }, wordsEnd(stage))
     if (!playing) show(EXCHANGE_SECONDS)
     loop.request()
   }).observe(stage)

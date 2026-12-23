@@ -77,6 +77,23 @@ test('blocks shrink with each phase', async ({ page }) => {
   expect(problems).toEqual([])
 })
 
+test('the finish time stays clear of the header and the words on wide screens', async ({ page }) => {
+  await page.goto('./')
+  await scrollTo(page, '#compare')
+  await expect(page.locator('#compare .scene')).toHaveClass(/live/, { timeout: 25_000 })
+  const room = (): Promise<{ above: number; beside: number }> =>
+    page.evaluate(() => {
+      const box = (part: string): DOMRect => document.querySelector(part)?.getBoundingClientRect() ?? new DOMRect()
+      return { above: box('#compare .finish').top - box('header').bottom, beside: box('#compare .finish').left - box('#compare .beside-scene').right }
+    })
+  for (const [width, height] of [[1280, 720], [1536, 730], [1920, 800], [1920, 950], [2560, 1300]] as const) {
+    await page.setViewportSize({ width, height })
+    await scrollTo(page, '#compare')
+    await expect.poll(async () => (await room()).above, { message: `${width} by ${height}`, timeout: 15_000 }).toBeGreaterThan(8)
+    expect((await room()).beside).toBeGreaterThan(8)
+  }
+})
+
 test('an assistant asks and gets its answer', async ({ page }) => {
   const problems = watch(page)
   await page.goto('./')

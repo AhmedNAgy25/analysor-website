@@ -104,6 +104,21 @@ test('phases and assistants can be chosen without 3D', async ({ page }) => {
   expect(configs.map((config) => Object.keys(JSON.parse(config) as object))).toEqual([['mcpServers'], ['mcp']])
 })
 
+for (const [width, height] of [[390, 844], [1280, 640], [1382, 867], [1920, 950]] as const) {
+  test(`choosing an assistant moves nothing at ${width} by ${height}`, async ({ page }) => {
+    await page.setViewportSize({ width, height })
+    await page.goto('./#ai')
+    await page.waitForTimeout(700)
+    const places = (): Promise<number[]> => page.evaluate(() => ['#ai h2', '#ai .choices', '#ai .note', '#ways'].map((part) => Math.round((document.querySelector(part)?.getBoundingClientRect().top ?? 0) + scrollY)))
+    const before = await places()
+    for (const name of ['Cursor', 'OpenCode', 'Claude Code']) {
+      await page.locator('#ai .choices').getByRole('button', { name }).click()
+      await expect(page.locator('#ai [data-setup]:visible')).toHaveCount(1)
+      expect(await places(), name).toEqual(before)
+    }
+  })
+}
+
 test('phones list every use case', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('./')

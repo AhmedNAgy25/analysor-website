@@ -11,8 +11,16 @@ export interface Span {
   heat: number
 }
 
+/** What already stands on a wide screen, in pixels, so the scene stays clear of it. */
+export interface Taken {
+  /** The words, from the left edge. */
+  left: number
+  /** The header and the number on the wall, from the top. */
+  top: number
+}
+
 export interface CompareScene {
-  resize: (screen: Screen) => void
+  resize: (screen: Screen, taken: Taken) => void
   show: (spans: readonly Span[], finish: number) => void
   step: () => boolean
   rehearse: () => Promise<void>
@@ -38,20 +46,27 @@ export interface CompareColours {
 const THICKNESS = 0.46
 const ROW = 0.62
 const GATE_HEIGHT = 1.15
+/** How far the wall reaches behind the first row, and the ticks lie in front of the last one. */
+const BEHIND = ROW * 0.8
+const IN_FRONT = ROW * 0.95
 const AZIMUTH = 24
 const ELEVATION = 38
 
-function view(screen: Screen, rows: number, seconds: number): View {
+/** Free space below the ticks, in pixels. */
+const BOTTOM = 32
+
+function view(screen: Screen, taken: Taken, rows: number, seconds: number): View {
   const narrow = screen.width < 1000
   const turn = THREE.MathUtils.degToRad(AZIMUTH)
   const tilt = THREE.MathUtils.degToRad(ELEVATION)
   const depth = (rows - 1) * ROW
   const wide = seconds * Math.cos(turn) + depth * Math.sin(turn)
-  const below = depth * Math.cos(turn) * Math.sin(tilt)
-  const above = seconds * Math.sin(turn) * Math.sin(tilt) + GATE_HEIGHT * Math.cos(tilt)
-  const left = narrow ? 20 : screen.width * 0.36 + 100
-  const scale = Math.min((screen.width - left - (narrow ? 24 : 90)) / wide, (screen.height - (narrow ? 90 : 220)) / (above + below))
-  const top = (screen.height - (above + below) * scale) / 2 + (narrow ? 14 : 40)
+  const below = (depth + (narrow ? 0 : IN_FRONT)) * Math.cos(turn) * Math.sin(tilt)
+  const above = seconds * Math.sin(turn) * Math.sin(tilt) + GATE_HEIGHT * Math.cos(tilt) + (narrow ? 0 : BEHIND * Math.cos(turn) * Math.sin(tilt))
+  const left = narrow ? 20 : taken.left + 84
+  const scale = Math.min((screen.width - left - (narrow ? 24 : 90)) / wide, (screen.height - (narrow ? 90 : taken.top + BOTTOM)) / (above + below))
+  const free = screen.height - (above + below) * scale
+  const top = narrow ? free / 2 + 14 : (free + taken.top - BOTTOM) / 2
   return { azimuth: AZIMUTH, elevation: ELEVATION, scale, lane: 0, anchorX: left / screen.width, anchorY: (top + above * scale) / screen.height }
 }
 
@@ -77,7 +92,7 @@ function addGate(scene: THREE.Scene, depth: number, colour: string): THREE.Group
   )
   const foot = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.04, depth), new THREE.MeshBasicMaterial({ color: colour }))
   gate.add(glass, foot)
-  gate.position.z = depth / 2 - ROW * 0.8
+  gate.position.z = depth / 2 - BEHIND
   scene.add(gate)
   return gate
 }
@@ -88,7 +103,7 @@ function addSavedFloor(scene: THREE.Scene, depth: number, colour: string): THREE
     new THREE.PlaneGeometry(1, depth).translate(0.5, 0, 0).rotateX(-Math.PI / 2),
     new THREE.MeshBasicMaterial({ color: colour, transparent: true, opacity: 0.12, depthWrite: false }),
   )
-  floor.position.set(0, 0.003, depth / 2 - ROW * 0.8)
+  floor.position.set(0, 0.003, depth / 2 - BEHIND)
   scene.add(floor)
   return floor
 }
@@ -99,7 +114,7 @@ function addTicks(scene: THREE.Scene, seconds: number, depth: number, colour: st
   for (let time = 0; time <= seconds; time += 0.5) {
     const long = time % 1 === 0
     const tick = new THREE.Mesh(new THREE.PlaneGeometry(0.018, long ? 0.26 : 0.13).rotateX(-Math.PI / 2), material)
-    tick.position.set(time, 0.004, depth + ROW * 0.95)
+    tick.position.set(time, 0.004, depth + IN_FRONT)
     scene.add(tick)
   }
 }
@@ -121,9 +136,9 @@ export function createCompareScene(canvas: HTMLCanvasElement, before: readonly S
   addTicks(studio.scene, finish, depth, colours.ink)
 
   return {
-    resize(screen) {
+    resize(screen, taken) {
       studio.resize(screen)
-      studio.aim(view(screen, before.length, finish))
+      studio.aim(view(screen, taken, before.length, finish))
     },
     show(spans, seconds) {
       current = spans
@@ -144,7 +159,7 @@ export function createCompareScene(canvas: HTMLCanvasElement, before: readonly S
       const { start = 0, seconds = 0, lift = 0 } = current[row] ?? {}
       return studio.project(start + seconds / 2, lift + THICKNESS, row * ROW)
     },
-    projectFinish: (seconds) => studio.project(seconds, GATE_HEIGHT, -ROW * 0.8),
+    projectFinish: (seconds) => studio.project(seconds, GATE_HEIGHT, -BEHIND),
     projectSaved: (seconds) => studio.project((seconds + finish) / 2, 0, ROW * 1.2),
     pick: (point) => blocks.hit(studio.ray(point)),
   }

@@ -11,7 +11,8 @@ import { pause } from '../ui/pause'
 import { createStudio, type Point, type Studio } from './studio'
 
 export interface AssistantScene {
-  resize: (screen: Screen) => void
+  /** `left` is where the words end on a wide screen. */
+  resize: (screen: Screen, left: number) => void
   /** Draws the exchange with one assistant at a moment, and says what is happening. */
   show: (assistant: number, time: number) => Exchange
   step: () => boolean
@@ -46,9 +47,9 @@ const SECOND = 0.125
 const lerp = THREE.MathUtils.lerp
 const slotX = (slot: number): number => BOARD.x + slot * BOARD.slot
 
-function view(screen: Screen): View {
+function view(screen: Screen, words: number): View {
   const narrow = screen.width < 1000
-  const left = narrow ? 8 : screen.width * 0.385
+  const left = narrow ? 8 : words + 20
   const wide = screen.width - left - (narrow ? 8 : 48)
   const scale = Math.min(wide / 10, (screen.height - (narrow ? 60 : 150)) / 6.5)
   return {
@@ -203,9 +204,9 @@ export async function createAssistantScene(canvas: HTMLCanvasElement, colours: K
   }
 
   return {
-    resize(screen) {
+    resize(screen, left) {
       studio.resize(screen)
-      studio.aim(view(screen))
+      studio.aim(view(screen, left))
     },
     show(assistant, time) {
       const exchange = exchangeAt(time)

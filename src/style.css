@@ -1276,8 +1276,34 @@ details:is(.shown, [open]:not([class])) summary::before {
   fill: var(--claude);
 }
 
-.beside-scene .terminal {
+.setups {
+  display: grid;
   margin-bottom: 14px;
+}
+
+/* All three lie on top of each other, so the tallest one decides the height and nothing moves when they change. */
+.setups > * {
+  display: grid;
+  grid-area: 1 / 1;
+  grid-template-rows: auto 1fr;
+  min-width: 0;
+}
+
+.setups > [hidden] {
+  display: grid;
+  visibility: hidden;
+}
+
+.setups .then-ask {
+  align-items: start;
+  border: 0;
+  color: var(--dim);
+  font-size: 16px;
+}
+
+.then-ask q {
+  padding: 0;
+  color: var(--text);
 }
 
 /* Two lines are kept free, so nothing jumps when the words change. */

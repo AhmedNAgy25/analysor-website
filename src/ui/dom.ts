@@ -4,6 +4,10 @@ export function need<T extends Element>(selector: string, type: new () => T): T 
   return element
 }
 
+/** Where the words beside a scene end, measured from the scene's left edge. */
+export const wordsEnd = (stage: HTMLElement): number =>
+  (stage.parentElement?.querySelector('.beside-scene')?.getBoundingClientRect().right ?? 0) - stage.getBoundingClientRect().left
+
 const places = new WeakMap<HTMLElement, string>()
 
 export function place(element: HTMLElement, point: { x: number; y: number }): void {

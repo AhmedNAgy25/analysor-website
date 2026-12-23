@@ -1,6 +1,6 @@
 import type { CompareScene, Span } from '../bench/compare'
 import { loadNames, loads, phases } from '../phases'
-import { need, place } from './dom'
+import { need, place, wordsEnd } from './dom'
 import { createLoop, prefersStill, whenNear } from './loop'
 import { onChange } from './memo'
 import { token } from './palette'
@@ -9,6 +9,9 @@ import { createSteps } from './steps'
 const CHANGE_MS = 850
 /** Each row starts moving a little after the one above it. */
 const STAGGER_MS = 70
+
+/** Between the wall and the number on it, and between the number and the header. */
+const NUMBER_GAP = 12
 
 const clamp = (value: number): number => Math.min(Math.max(value, 0), 1)
 const ease = (amount: number): number => 1 - (1 - amount) ** 4
@@ -52,6 +55,8 @@ function between(from: State, to: State, elapsed: number): State {
 }
 
 interface Labels {
+  /** How much space the number needs above the wall. */
+  headroom: () => number
   update: (scene: CompareScene, state: State) => void
   point: (row: number | null) => void
   /** The file to name while nothing is pointed at. */
@@ -75,9 +80,12 @@ function createLabels(layer: HTMLElement): Labels {
   const writeFile = write(file)
   const showSaved = onChange<boolean>((shown) => saved.classList.toggle('shown', shown))
   const first = stateOf(0)
+  // An empty label has no height, and the scene is fitted to it before the first update.
+  writeFinish(`${first.finish.toFixed(2)} s`)
   let longest = longestOf(0)
   let pointed: number | null = null
   return {
+    headroom: () => finish.offsetHeight + NUMBER_GAP,
     point: (row) => (pointed = row),
     follow: (row) => (longest = row),
     update(scene, state) {
@@ -103,9 +111,13 @@ async function startPicture(stage: HTMLElement): Promise<Picture> {
   let started = 0
   let moving = false
   const scene = createCompareScene(need('#compare canvas', HTMLCanvasElement), from.spans, from.finish, colours)
-  scene.resize({ width: stage.clientWidth, height: stage.clientHeight })
-  await scene.rehearse()
   const labels = createLabels(need('#compare .labels', HTMLElement))
+  const fit = (): void => {
+    const top = parseFloat(token('--header')) + NUMBER_GAP + labels.headroom()
+    scene.resize({ width: stage.clientWidth, height: stage.clientHeight }, { left: wordsEnd(stage), top })
+  }
+  fit()
+  await scene.rehearse()
   const length = CHANGE_MS * 1.4 + loadNames.length * STAGGER_MS
 
   const draw = (): void => {
@@ -122,7 +134,7 @@ async function startPicture(stage: HTMLElement): Promise<Picture> {
     return scene.step() || moving
   }, scene.rest)
   new ResizeObserver(() => {
-    scene.resize({ width: stage.clientWidth, height: stage.clientHeight })
+    fit()
     draw()
     loop.request()
   }).observe(stage)

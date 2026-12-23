@@ -226,11 +226,13 @@
             <button type="button"><!-- logo:cursor -->Cursor</button>
             <button type="button"><!-- logo:opencode -->OpenCode</button>
           </div>
-          <div class="terminal" data-setup>
-            <p><code>claude mcp add analysor -- npx -y analysor mcp</code><button type="button" data-copy="claude mcp add analysor -- npx -y analysor mcp">Copy</button></p>
-          </div>
-          <div class="terminal" data-setup>
-            <p><span>Save as <code class="file">.cursor/mcp.json</code></span><button type="button" data-copy='{
+          <div class="setups">
+            <div class="terminal" data-setup>
+              <p><code>claude mcp add analysor -- npx -y analysor mcp</code><button type="button" data-copy="claude mcp add analysor -- npx -y analysor mcp">Copy</button></p>
+              <p class="then-ask"><span>Then ask, for example: <q>Which request in slow-chat.har should I fix first?</q></span></p>
+            </div>
+            <div class="terminal" data-setup>
+              <p><span>Save as <code class="file">.cursor/mcp.json</code></span><button type="button" data-copy='{
   "mcpServers": {
     "analysor": {
       "command": "npx",
@@ -238,17 +240,13 @@
     }
   }
 }'>Copy</button></p>
-            <pre tabindex="0">{
-  "mcpServers": {
-    "analysor": {
-      "command": "npx",
-      "args": ["-y", "analysor", "mcp"]
-    }
-  }
-}</pre>
-          </div>
-          <div class="terminal" data-setup>
-            <p><span>Save as <code class="file">opencode.json</code></span><button type="button" data-copy='{
+              <pre tabindex="0">{ "mcpServers": { "analysor": {
+  "command": "npx",
+  "args": ["-y", "analysor", "mcp"]
+} } }</pre>
+            </div>
+            <div class="terminal" data-setup>
+              <p><span>Save as <code class="file">opencode.json</code></span><button type="button" data-copy='{
   "mcp": {
     "analysor": {
       "type": "local",
@@ -256,14 +254,11 @@
     }
   }
 }'>Copy</button></p>
-            <pre tabindex="0">{
-  "mcp": {
-    "analysor": {
-      "type": "local",
-      "command": ["npx", "-y", "analysor", "mcp"]
-    }
-  }
-}</pre>
+              <pre tabindex="0">{ "mcp": { "analysor": {
+  "type": "local",
+  "command": ["npx", "-y", "analysor", "mcp"]
+} } }</pre>
+            </div>
           </div>
           <p class="note">Your assistant sees whatever it asks for, which can include login headers, and may send it to its AI provider. Other MCP assistants <a href="./docs/#ai-assistants">work too</a>.</p>
         </div>
